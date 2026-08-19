@@ -1,0 +1,581 @@
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #f8f9ff;
+    color: #0b1c30;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   BARRA SUPERIOR
+========================= */
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 280px;
+    height: 64px;
+    background-color: #f8f9ff;
+    z-index: 1000;
+    border-bottom: 1px solid #c6c6cd;
+    display: flex;
+    align-items: center;
+}
+
+.top-bar h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.top-bar .btn {
+    color: #45464d;
+    border: none;
+}
+
+.top-bar .btn:hover {
+    color: #000000;
+}
+
+
+/* =========================
+   BUSCADOR
+========================= */
+
+.input-group-text {
+    background-color: #eff4ff;
+    border-color: #c6c6cd;
+    color: #45464d;
+}
+
+.form-control {
+    background-color: #eff4ff;
+    border-color: #c6c6cd;
+}
+
+.form-control:focus {
+    background-color: #ffffff;
+    border-color: #76777d;
+    box-shadow: none;
+}
+
+
+/* =========================
+   MENÚ LATERAL
+========================= */
+
+.side-nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #c6c6cd;
+    z-index: 1100;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Perfil */
+
+.profile-circle {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background-color: #dce9ff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+    color: #131b2e;
+}
+
+
+/* Enlaces */
+
+.side-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 16px;
+    margin-bottom: 4px;
+
+    border-radius: 8px;
+
+    color: #45464d;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.side-nav .nav-link:hover {
+    background-color: #eff4ff;
+    color: #000000;
+    transform: translateX(3px);
+}
+
+
+/* Botón activo */
+
+.side-nav .nav-link.active {
+    background-color: #dce9ff;
+    color: #000000;
+    font-weight: 700;
+    border-right: 4px solid #000000;
+}
+
+
+/* Parte inferior */
+
+.side-nav-bottom {
+    margin-top: auto;
+}
+
+
+/* =========================
+   OVERLAY DEL MENÚ MÓVIL
+========================= */
+
+.nav-overlay {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(19, 27, 46, 0.45);
+
+    z-index: 1050;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   CONTENIDO PRINCIPAL
+========================= */
+
+.main-content {
+    margin-left: 280px;
+    padding-top: 100px;
+    padding-bottom: 50px;
+
+    min-height: 100vh;
+}
+
+
+/* =========================
+   TARJETAS
+========================= */
+
+.dashboard-card {
+    background-color: #ffffff;
+
+    border: 1px solid #c6c6cd;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 6px -1px rgba(15, 23, 42, 0.05),
+        0 2px 4px -2px rgba(15, 23, 42, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 20px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================
+   CANTIDADES
+========================= */
+
+.amount {
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: #000000;
+    margin: 0;
+}
+
+.amount small {
+    font-size: 24px;
+    color: #45464d;
+}
+
+
+/* =========================
+   TARJETA DE SALDO
+========================= */
+
+.balance-card {
+    background-color: #131b2e;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 6px -1px rgba(15, 23, 42, 0.1);
+}
+
+.balance-card .amount {
+    color: #ffffff;
+}
+
+.balance-card .amount small {
+    color: #bec6e0;
+}
+
+.balance-card .btn {
+    color: #bec6e0;
+    border: none;
+}
+
+.balance-card .btn:hover {
+    color: #ffffff;
+}
+
+
+/* =========================
+   BARRA DE PROGRESO
+========================= */
+
+.progress {
+    height: 8px;
+    background-color: #cbdbf5;
+    border-radius: 50px;
+}
+
+.progress-bar {
+    background-color: #45464d;
+    border-radius: 50px;
+}
+
+
+/* =========================
+   GRÁFICO
+========================= */
+
+.chart {
+    height: 320px;
+
+    position: relative;
+
+    border-left: 1px solid #c6c6cd;
+    border-bottom: 1px solid #c6c6cd;
+
+    padding: 20px 30px 45px;
+}
+
+
+/* Barras */
+
+.chart-bars {
+    height: 100%;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+
+    gap: 30px;
+}
+
+.bar-group {
+    height: 100%;
+
+    display: flex;
+    align-items: flex-end;
+
+    gap: 5px;
+
+    width: 60px;
+}
+
+.bar {
+    width: 25px;
+
+    border-radius: 5px 5px 0 0;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.bar:hover {
+    opacity: 0.75;
+    transform: scaleY(1.02);
+    transform-origin: bottom;
+}
+
+.income-bar {
+    background-color: #131b2e;
+}
+
+.expense-bar {
+    background-color: #c6c6cd;
+}
+
+
+/* Etiquetas del gráfico */
+
+.chart-labels {
+    position: absolute;
+
+    bottom: 10px;
+    left: 30px;
+    right: 30px;
+
+    display: flex;
+    justify-content: space-around;
+
+    color: #45464d;
+
+    font-size: 12px;
+}
+
+
+/* Leyenda */
+
+.legend {
+    width: 12px;
+    height: 12px;
+
+    display: inline-block;
+
+    border-radius: 3px;
+
+    margin-right: 4px;
+}
+
+.legend.income {
+    background-color: #131b2e;
+}
+
+.legend.expenses {
+    background-color: #c6c6cd;
+}
+
+
+/* =========================
+   PRÓXIMOS VENCIMIENTOS
+========================= */
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+    border: 1px solid transparent;
+}
+
+.expense-item:hover {
+    background-color: #eff4ff;
+    border-color: #c6c6cd;
+}
+
+
+/* =========================
+   MIEMBROS
+========================= */
+
+.member-avatar {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background-color: #dce9ff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 700;
+
+    margin: 0 auto 5px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.member-avatar:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 0 3px #131b2e;
+}
+
+.add-member {
+    background-color: #eff4ff;
+
+    border: 2px dashed #76777d;
+
+    color: #45464d;
+}
+
+
+/* =========================
+   BOTONES
+========================= */
+
+.btn-success {
+    background-color: #006c49;
+    border-color: #006c49;
+}
+
+.btn-success:hover {
+    background-color: #005236;
+    border-color: #005236;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 991.98px) {
+
+    .top-bar {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .side-nav {
+        transform: translateX(-100%);
+    }
+
+    .side-nav.active {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 767.98px) {
+
+    .top-bar {
+        height: 60px;
+    }
+
+    .main-content {
+        padding-top: 85px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .top-bar h1 {
+        font-size: 20px;
+    }
+
+    .amount {
+        font-size: 32px;
+    }
+
+    .chart {
+        height: 260px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .chart-bars {
+        gap: 10px;
+    }
+
+    .bar-group {
+        width: 45px;
+    }
+
+    .bar {
+        width: 18px;
+    }
+
+    .chart-labels {
+        left: 15px;
+        right: 15px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================
+   CELULARES MUY PEQUEÑOS
+========================= */
+
+@media (max-width: 480px) {
+
+    .amount {
+        font-size: 28px;
+    }
+
+    .chart-labels span {
+        font-size: 9px;
+    }
+
+    .bar-group {
+        width: 35px;
+    }
+
+    .bar {
+        width: 14px;
+    }
+
+}
+.expense-form {
+    display: none;
+}
